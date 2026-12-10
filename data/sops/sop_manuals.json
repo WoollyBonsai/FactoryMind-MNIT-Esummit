@@ -1,0 +1,74 @@
+[
+  {
+    "sop_id": "SOP-CNC-BRG-01",
+    "title": "CNC Spindle Bearing Overheat & Spalling Remediation",
+    "machine_types": ["cnc_milling"],
+    "fault_codes": ["bearing_overheat", "HDF_THERMAL_TRIP", "BEARING_SEIZURE_TRIP"],
+    "part_sku": "spindle_bearing",
+    "part_code": "SKU-BRG-6205",
+    "estimated_repair_ticks": 10,
+    "wear_surcharge_per_tick": 85.0,
+    "symptoms": "Rising bearing temperature (>316 K) coupled with elevated spindle vibration (>4.5 mm/s) and downstream surface-roughness scrap (Ra > 1.85 um).",
+    "procedure": "1) Verify correlated temperature and vibration rise (exclude single-sensor drift). 2) Check spindle_bearing stock (SKU-BRG-6205). 3) Either stop CNC and reroute tight-tolerance jobs to parallel CNC-02, or derate spindle speed by 25% for rough-machining split batches while expediting replacement."
+  },
+  {
+    "sop_id": "SOP-CNC-TL-02",
+    "title": "Carbide End-Mill Tool Wear & Chipped Edge Replacement",
+    "machine_types": ["cnc_milling"],
+    "fault_codes": ["tool_break", "TWF_TOOL_WEAR", "OSF_OVERSTRAIN"],
+    "part_sku": "cutting_tool",
+    "part_code": "SKU-TL-CARBIDE-12",
+    "estimated_repair_ticks": 6,
+    "wear_surcharge_per_tick": 60.0,
+    "symptoms": "Sudden torque spike (>55 Nm), high tool_wear_min (>180 min), and elevated cutting vibration.",
+    "procedure": "1) Confirm tool wear counter and torque spike. 2) Reserve cutting_tool (SKU-TL-CARBIDE-12) in ERP. 3) Pause spindle for rapid 6-tick tool swap or split high-precision lot to alternate line."
+  },
+  {
+    "sop_id": "SOP-DRL-COOL-03",
+    "title": "Precision Drill Coolant Cavitation & Thermal Drift",
+    "machine_types": ["precision_drill"],
+    "fault_codes": ["coolant_cavitation", "HDF_OR_PWF_FAILURE"],
+    "part_sku": "coolant_pump",
+    "part_code": "SKU-PMP-COOL-08",
+    "estimated_repair_ticks": 12,
+    "wear_surcharge_per_tick": 55.0,
+    "symptoms": "Drill temperature rises steadily while pump pressure/flow drops; bore concentricity degrades downstream.",
+    "procedure": "1) Inspect coolant_pump (SKU-PMP-COOL-08) inventory. 2) Reduce feed RPM by 20% if thermally stable, else schedule 12-tick pump swap."
+  },
+  {
+    "sop_id": "SOP-ASSY-FIX-04",
+    "title": "Assembly Cell Fixture Alignment & Gripper Wear",
+    "machine_types": ["assembly_cell"],
+    "fault_codes": ["fixture_misalignment"],
+    "part_sku": "fixture_a",
+    "part_code": "SKU-FIX-A04",
+    "estimated_repair_ticks": 8,
+    "wear_surcharge_per_tick": 70.0,
+    "symptoms": "Increased assembly torque variance and WIP buffer backup upstream of ASSY-01.",
+    "procedure": "1) Check fixture_a (SKU-FIX-A04) stock prior to committing cross-line reroutes. 2) If fixture_a stockout occurs, roll back tentative line reroute and fall back to batch-split mode."
+  },
+  {
+    "sop_id": "SOP-QC-SURF-05",
+    "title": "Quality Control Surface Roughness Root-Cause Traceability",
+    "machine_types": ["quality_inspection", "cnc_milling"],
+    "fault_codes": ["surface_roughness_scrap"],
+    "part_sku": "spindle_bearing",
+    "part_code": "SKU-BRG-6205",
+    "estimated_repair_ticks": 10,
+    "wear_surcharge_per_tick": 90.0,
+    "symptoms": "QC-01 optical profilometer detects Ra > 1.85 um across consecutive lots.",
+    "procedure": "1) Traverse Lot -> ProcessedOn -> CNC genealogy graph to isolate upstream CNC-01 vs CNC-02. 2) Quarantine affected lots and enforce immediate speed derate or reroute on the implicated CNC."
+  },
+  {
+    "sop_id": "SOP-SNS-CAL-06",
+    "title": "Thermocouple Drift & Sensor Calibration Protocol",
+    "machine_types": ["cnc_milling", "precision_drill", "assembly_cell"],
+    "fault_codes": ["spoofed_sensor_drift", "sensor_disconnect", "DEGRADED_TRUST"],
+    "part_sku": "fixture_a",
+    "part_code": "SKU-SNS-TC-K",
+    "estimated_repair_ticks": 4,
+    "wear_surcharge_per_tick": 5.0,
+    "symptoms": "Temperature channel drifts upward while correlated vibration and motor torque/power remain steady inside nominal bounds.",
+    "procedure": "1) Do NOT trigger emergency line shutdown. 2) Tag telemetry channel DEGRADED_TRUST. 3) Issue Tier-2 sensor calibration work order."
+  }
+]

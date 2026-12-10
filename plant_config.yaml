@@ -1,0 +1,197 @@
+plant:
+  plant_id: "plant01"
+  name: "FactoryMind Precision Machining Plant"
+  tick_interval_sec: 0.5
+  ambient_temp_k: 298.0
+
+lines:
+  lineA:
+    machines: ["CNC-01", "DRILL-01"]
+  lineB:
+    machines: ["CNC-02", "DRILL-02"]
+  shared:
+    machines: ["ASSY-01", "QC-01", "PACK-01"]
+
+machines:
+  CNC-01:
+    line: "lineA"
+    type: "cnc_milling"
+    nominal_rpm: 1500.0
+    max_safe_rpm: 2100.0
+    min_safe_rpm: 600.0
+    nominal_temp_k: 309.0
+    warning_temp_k: 316.0
+    max_safe_temp_k: 325.0
+    nominal_torque_nm: 40.0
+    max_safe_torque_nm: 68.0
+    nominal_vibration_mms: 1.8
+    warning_vibration_mms: 4.5
+    max_safe_vibration_mms: 8.5
+    cycle_time_ticks: 4
+    wear_rate_per_tick: 0.35
+    downstream: "DRILL-01"
+    eligible_families: ["tight_tolerance", "rough_machining"]
+
+  DRILL-01:
+    line: "lineA"
+    type: "precision_drill"
+    nominal_rpm: 1800.0
+    max_safe_rpm: 2400.0
+    min_safe_rpm: 800.0
+    nominal_temp_k: 306.0
+    warning_temp_k: 314.0
+    max_safe_temp_k: 322.0
+    nominal_torque_nm: 28.0
+    max_safe_torque_nm: 52.0
+    nominal_vibration_mms: 1.5
+    warning_vibration_mms: 4.0
+    max_safe_vibration_mms: 7.5
+    cycle_time_ticks: 3
+    wear_rate_per_tick: 0.25
+    downstream: "ASSY-01"
+    eligible_families: ["drilling"]
+
+  CNC-02:
+    line: "lineB"
+    type: "cnc_milling"
+    nominal_rpm: 1450.0
+    max_safe_rpm: 2050.0
+    min_safe_rpm: 600.0
+    nominal_temp_k: 308.0
+    warning_temp_k: 315.0
+    max_safe_temp_k: 325.0
+    nominal_torque_nm: 38.0
+    max_safe_torque_nm: 65.0
+    nominal_vibration_mms: 1.6
+    warning_vibration_mms: 4.5
+    max_safe_vibration_mms: 8.5
+    cycle_time_ticks: 5
+    wear_rate_per_tick: 0.28
+    downstream: "DRILL-02"
+    eligible_families: ["tight_tolerance", "rough_machining"]
+
+  DRILL-02:
+    line: "lineB"
+    type: "precision_drill"
+    nominal_rpm: 1750.0
+    max_safe_rpm: 2350.0
+    min_safe_rpm: 800.0
+    nominal_temp_k: 305.5
+    warning_temp_k: 314.0
+    max_safe_temp_k: 322.0
+    nominal_torque_nm: 27.0
+    max_safe_torque_nm: 50.0
+    nominal_vibration_mms: 1.4
+    warning_vibration_mms: 4.0
+    max_safe_vibration_mms: 7.5
+    cycle_time_ticks: 3
+    wear_rate_per_tick: 0.22
+    downstream: "ASSY-01"
+    eligible_families: ["drilling"]
+
+  ASSY-01:
+    line: "shared"
+    type: "assembly_cell"
+    nominal_rpm: 900.0
+    max_safe_rpm: 1300.0
+    min_safe_rpm: 400.0
+    nominal_temp_k: 303.0
+    warning_temp_k: 312.0
+    max_safe_temp_k: 320.0
+    nominal_torque_nm: 22.0
+    max_safe_torque_nm: 42.0
+    nominal_vibration_mms: 1.1
+    warning_vibration_mms: 3.2
+    max_safe_vibration_mms: 6.0
+    cycle_time_ticks: 3
+    wear_rate_per_tick: 0.12
+    downstream: "QC-01"
+    eligible_families: ["assembly"]
+
+  QC-01:
+    line: "shared"
+    type: "quality_inspection"
+    nominal_rpm: 500.0
+    max_safe_rpm: 800.0
+    min_safe_rpm: 200.0
+    nominal_temp_k: 300.0
+    warning_temp_k: 308.0
+    max_safe_temp_k: 315.0
+    nominal_torque_nm: 8.0
+    max_safe_torque_nm: 18.0
+    nominal_vibration_mms: 0.6
+    warning_vibration_mms: 1.8
+    max_safe_vibration_mms: 3.5
+    cycle_time_ticks: 2
+    wear_rate_per_tick: 0.05
+    downstream: "PACK-01"
+    eligible_families: ["inspection"]
+
+  PACK-01:
+    line: "shared"
+    type: "packaging"
+    nominal_rpm: 650.0
+    max_safe_rpm: 1000.0
+    min_safe_rpm: 250.0
+    nominal_temp_k: 301.0
+    warning_temp_k: 310.0
+    max_safe_temp_k: 318.0
+    nominal_torque_nm: 12.0
+    max_safe_torque_nm: 25.0
+    nominal_vibration_mms: 0.8
+    warning_vibration_mms: 2.2
+    max_safe_vibration_mms: 4.5
+    cycle_time_ticks: 2
+    wear_rate_per_tick: 0.06
+    downstream: null
+    eligible_families: ["packaging"]
+
+buffers:
+  buf_cnc01_drill01:
+    capacity: 8
+    initial: 2
+  buf_cnc02_drill02:
+    capacity: 8
+    initial: 2
+  buf_lines_assy01:
+    capacity: 12
+    initial: 3
+  buf_assy01_qc01:
+    capacity: 10
+    initial: 1
+  buf_qc01_pack01:
+    capacity: 10
+    initial: 1
+
+spares:
+  spindle_bearing:
+    capacity: 20
+    initial: 4
+    reorder_point: 2
+    lead_time_ticks: 25
+  cutting_tool:
+    capacity: 40
+    initial: 10
+    reorder_point: 4
+    lead_time_ticks: 15
+  fixture_a:
+    capacity: 15
+    initial: 3
+    reorder_point: 1
+    lead_time_ticks: 20
+  coolant_pump:
+    capacity: 10
+    initial: 2
+    reorder_point: 1
+    lead_time_ticks: 30
+
+resources:
+  technicians: 2
+
+telemetry:
+  deadband:
+    temperature_k: 0.15
+    vibration_mms: 0.05
+    torque_nm: 0.25
+    rpm: 5.0
+    tool_wear_min: 0.25
