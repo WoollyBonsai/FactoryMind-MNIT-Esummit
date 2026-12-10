@@ -17,11 +17,11 @@ def run_e2e_browser_suite() -> None:
     http_errors: list[str] = []
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            executable_path="/usr/bin/google-chrome",
-            headless=True,
-            args=["--no-sandbox", "--disable-gpu"],
-        )
+        chrome_bin = Path("/usr/bin/google-chrome")
+        launch_kwargs: dict = {"headless": True, "args": ["--no-sandbox", "--disable-gpu"]}
+        if chrome_bin.exists():
+            launch_kwargs["executable_path"] = str(chrome_bin)
+        browser = p.chromium.launch(**launch_kwargs)
         context = browser.new_context(viewport={"width": 1440, "height": 900})
         page = context.new_page()
 

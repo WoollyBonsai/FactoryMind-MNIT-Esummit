@@ -28,8 +28,7 @@ logs/
 *.db
 *.sqlite3
 
-# Screenshots & Test Artifacts
-screenshots/
+# Test Artifacts
 test-results/
 
 # OS / IDE
